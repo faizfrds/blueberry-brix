@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Berry Read</title>
+  <meta name="description" content="Estimate blueberry size and sweetness (Brix) from six photos.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/ort.wasm.min.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Blueberry quality</p>
+      <h1>Berry Read</h1>
+      <p class="lede">Photograph one blueberry from six sides. The model estimates its width and sweetness in °Brix, right here in your browser.</p>
+    </header>
+
+    <section class="setup">
+      <h2>Set up the shot</h2>
+      <div class="setup-grid">
+        <svg class="diagram" viewBox="0 0 300 400" role="img" aria-label="Phone held upright: sample bag on the left, berry in the middle, colour card on the right, all in the upper half of the frame.">
+          <rect x="1" y="1" width="298" height="398" rx="18" class="d-frame"/>
+          <rect x="16" y="90" width="120" height="130" rx="6" class="d-bag"/>
+          <text x="76" y="160" class="d-label" text-anchor="middle">sample bag</text>
+          <circle cx="193" cy="193" r="14" class="d-berry"/>
+          <rect x="172" y="172" width="42" height="42" class="d-crop"/>
+          <rect x="222" y="160" width="32" height="49" rx="3" class="d-card"/>
+          <text x="193" y="240" class="d-label" text-anchor="middle">berry</text>
+          <text x="238" y="228" class="d-label" text-anchor="middle">card</text>
+          <line x1="0" y1="248" x2="300" y2="248" class="d-guide"/>
+          <text x="150" y="268" class="d-label" text-anchor="middle">keep everything above this line</text>
+        </svg>
+        <ol class="tips">
+          <li>Hold the phone <b>upright</b> (portrait) on the same light background used for training.</li>
+          <li>Berry in the <b>middle</b>, colour card just to its <b>right</b>, sample bag on the left, all in the upper half of the frame.</li>
+          <li>Keep the <b>same distance</b> and even light for all six shots. The card sets the scale, so it must be fully visible.</li>
+          <li>Turn the berry between shots: top, bottom, then four sides.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="capture">
+      <div class="row">
+        <h2>Six views</h2>
+        <span class="count" id="count">0 of 6</span>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="actions">
+        <button class="btn primary" id="estimate" disabled>Estimate size &amp; Brix</button>
+        <button class="btn ghost" id="clear" hidden>Start over</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h2>Estimate</h2>
+      <div class="cards">
+        <article class="metric">
+          <p class="metric-label">Sweetness</p>
+          <p class="metric-value"><span id="brix-val">–</span><small>°Bx</small></p>
+          <p class="metric-class" id="brix-class"></p>
+          <p class="bar-label">Class probabilities</p>
+          <div class="bar brix" id="brix-bar"></div>
+          <p class="metric-sub" id="brix-sub"></p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Width</p>
+          <p class="metric-value"><span id="width-val">–</span><small>mm</small></p>
+          <p class="metric-class" id="size-class"></p>
+          <p class="bar-label">Class probabilities</p>
+          <div class="bar size" id="size-bar"></div>
+          <p class="metric-sub" id="size-sub"></p>
+        </article>
+      </div>
+      <p class="fine" id="spread"></p>
+      <p class="fine warn" id="warn"></p>
+    </section>
+
+    <footer>
+      <div class="model">
+        <label for="model-select">Model</label>
+        <select id="model-select"></select>
+      </div>
+      <p><b id="model-name"></b>: <span id="model-desc"></span></p>
+      <p class="fine" id="model-metrics"></p>
+      <p class="fine">Research demo trained on 50 berries. Estimates are indicative, not a substitute for a refractometer.</p>
+    </footer>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

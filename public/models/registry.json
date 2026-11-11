@@ -1,0 +1,36 @@
+{
+  "default": "vgg16_bn",
+  "models": [
+    {
+      "id": "vgg16_bn",
+      "name": "VGG16-BN",
+      "version": "2026-11-11 · fixed split",
+      "description": "ImageNet VGG16-BN fine-tuned on 50 berries (300 photos). Multi-head: Brix 3-class, Brix high/low, size 3-class and Brix/width regression.",
+      "file": "models/vgg16_bn.onnx",
+      "inputSize": 160,
+      "intermediateSize": 256,
+      "normalize": { "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225] },
+      "crop": {
+        "cardHeightRatio": 0.7865,
+        "imageWidthRatio": 0.127
+      },
+      "tta": ["identity", "flipX", "flipY", "transpose"],
+      "outputs": { "brix3": "brix3", "size3": "size3", "reg": "reg", "brix2": "brix2" },
+      "targets": {
+        "brix": { "mean": 9.512, "std": 1.74217, "unit": "°Bx" },
+        "width": { "mean": 18.7746, "std": 1.91554, "unit": "mm" }
+      },
+      "brixClasses": { "labels": ["Low", "Medium", "High"], "cuts": [8.77, 10.4] },
+      "sizeClasses": { "labels": ["Small", "Medium", "Large"], "cuts": [17.74, 19.73] },
+      "brixSplit": 9.6,
+      "metrics": {
+        "brixMAE": 0.99,
+        "widthMAE": 0.36,
+        "brixHighLowAcc": 0.78,
+        "sizeClassAcc": 0.78,
+        "brixClassAcc": 0.54,
+        "note": "Berry-level test averages over 6 random berry splits."
+      }
+    }
+  ]
+}
