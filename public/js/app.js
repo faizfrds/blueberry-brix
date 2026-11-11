@@ -30,7 +30,7 @@ function pickModel(id) {
   $('#model-name').textContent = state.model.name;
   $('#model-desc').textContent = state.model.description;
   const mt = state.model.metrics || {};
-  $('#model-metrics').textContent = [mt.brixMAE && `Brix error ±${mt.brixMAE} °Bx`, mt.widthMAE && `width error ±${mt.widthMAE} mm`,
+  $('#model-metrics').textContent = [mt.brixMAE && `Brix error ±${mt.brixMAE} °Bx`, mt.widthMAE && `width error ±${mt.widthMAE} mm`, mt.heightMAE && `top-bottom error ±${mt.heightMAE} mm`,
     mt.brixHighLowAcc && `high/low Brix ${Math.round(mt.brixHighLowAcc * 100)}% correct`].filter(Boolean).join(' · ');
   // re-crop with the new model's settings
   state.shots.forEach((s, i) => s && setShot(i, s.img));
@@ -116,9 +116,11 @@ async function estimate() {
       per.push({
         brix3: mean(rows(o.brix3, 3).map(softmax)), size3: mean(rows(o.size3, 3).map(softmax)),
         reg: mean(rows(o.reg, 2)), brix2: mean(rows(o.brix2, 2).map(softmax)),
+        height: o.height && res[o.height] ? mean(rows(o.height, 1))[0] : null,
       });
     }
-    const agg = { brix3: mean(per.map(p => p.brix3)), size3: mean(per.map(p => p.size3)), reg: mean(per.map(p => p.reg)), brix2: mean(per.map(p => p.brix2)) };
+    const agg = { brix3: mean(per.map(p => p.brix3)), size3: mean(per.map(p => p.size3)), reg: mean(per.map(p => p.reg)), brix2: mean(per.map(p => p.brix2)),
+      height: per[0].height == null ? null : per.reduce((t, p) => t + p.height, 0) / per.length };
     state.last = { agg, per }; window.bbState = state;
     showResult(agg, per);
     setStatus('');
@@ -141,11 +143,18 @@ function showResult(agg, per) {
   $('#brix-class').textContent = `${m.brixClasses.labels[bc]} sweetness`;
   $('#brix-sub').textContent = `${Math.round(pHigh * 100)}% chance above ${m.brixSplit} °Bx`;
   $('#width-val').textContent = width.toFixed(1);
-  $('#size-class').textContent = m.sizeClasses.labels[sc];
+  $('#size-class').textContent = `${m.sizeClasses.labels[sc]} size (by width)`;
+  // Top-bottom (stem-to-calyx) length, if the model has a height head.
+  $('#height-wrap').hidden = agg.height == null;
+  if (agg.height != null) {
+    $('#height-val').textContent = agg.height.toFixed(1);
+    const hv = per.map(p => p.height);
+    $('#height-sub').textContent = `Stem to calyx · views differ by up to ${(Math.max(...hv) - Math.min(...hv)).toFixed(1)} mm`;
+  }
   $('#size-sub').textContent = `${m.sizeClasses.labels[sc]} is ${m.sizeClasses.cuts.map((c, i) => i === 0 ? `< ${c} mm` : `${m.sizeClasses.cuts[i - 1]}–${c} mm`).concat(`> ${m.sizeClasses.cuts.at(-1)} mm`)[sc]}`;
   bar('#brix-bar', agg.brix3, m.brixClasses.labels);
   bar('#size-bar', agg.size3, m.sizeClasses.labels);
-  $('#spread').textContent = `Views disagree by up to ${spread(0, T.brix).toFixed(1)} °Bx and ${spread(1, T.width).toFixed(1)} mm.`;
+  $('#spread').textContent = `Across the six views, Brix estimates differ by up to ${spread(0, T.brix).toFixed(1)} °Bx and width by ${spread(1, T.width).toFixed(1)} mm.`;
   const warn = state.shots.filter(s => !s.ok).length;
   $('#warn').textContent = warn ? `${warn} view${warn > 1 ? 's' : ''} didn't match the capture setup exactly, so treat this estimate with extra caution.` : '';
   $('#result').hidden = false;
