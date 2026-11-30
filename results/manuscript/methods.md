@@ -8,11 +8,12 @@ Data version used for every number in this section and in the results tables: th
 Individual blueberry fruit were harvested in five batches (labelled 7/22, 7/31, 8/4, 8/7 and 8/14) **[confirm cultivar(s), site, year and harvest dates]**. Each fruit was placed in a numbered Whirl-Pak bag. For each fruit we recorded fresh weight (g) on a balance **[confirm model, resolution]**, polar height (top to bottom, mm), and two equatorial diameters taken at right angles (side A and side B, mm) with digital calipers **[confirm]**. Soluble solids content (SSC, °Brix) was then measured on expressed juice with a refractometer **[confirm model, temperature compensation]**. Equatorial width was defined as the mean of side A and side B.
 
 Berries 251–300 were excluded because their photographs were incomplete, leaving 280 fruit. Across these 280 fruits, SSC was 9.49 ± 1.52 °Brix (mean ± SD; range 5.5–15.0), weight 2.34 ± 0.75 g (0.77–5.33), height 11.16 ± 1.02 mm (7.92–13.97) and width 17.76 ± 1.87 mm (12.80–24.62). For two pairs of fruit (18/19 and 28/29) the recorded weights are inconsistent with their dimensions (residuals of 0.5–0.95 log units from a weight–size allometric fit across all fruit), which suggests the weights were transposed when they were recorded. These four weights were left out of training and evaluation; all of their other measurements were used. **[confirm against lab notebook]**
--->
+
 
 ## Image acquisition
 
 Each fruit was photographed about six times with an iPhone 13 (Apple Inc., Cupertino, CA, USA; 3024 × 4032 px, HEIC), turning the fruit between shots to show different faces. The photographs were taken on a light, uniform background under **[confirm lighting]**, with the fruit's numbered bag on the left and a colour checker card on the right of each frame. In total there were 1,680 photographs (six per fruit, except fruit 81 with five and fruit 92 with seven). Photographs were assigned to fruit by sorting each batch by EXIF capture time and grouping consecutive images. The assignment was checked against the handwritten bag numbers visible in the photographs, which identified and corrected one swapped pair (fruit 314/315).
+-->
 
 ## Image preprocessing
 
