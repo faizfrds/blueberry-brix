@@ -1,5 +1,7 @@
 # Results tables
 
+Experiments still ongoing
+
 ## Table 1. Fine-tuned VGG16-BN, per-fruit performance
 
 | Set        | Trait                |   n | R² (95% CI)         | MAE (95% CI)        | RMSE (95% CI)       |
