@@ -1,0 +1,42 @@
+{
+ "mean/brix": {},
+ "mean/weight": {},
+ "mean/height": {},
+ "mean/sideA": {},
+ "mean/sideB": {},
+ "ridge/brix": {
+  "alpha": 31.622776601683793
+ },
+ "ridge/weight": {
+  "alpha": 0.31622776601683794
+ },
+ "ridge/height": {
+  "alpha": 1.0
+ },
+ "ridge/sideA": {
+  "alpha": 17.78279410038923
+ },
+ "ridge/sideB": {
+  "alpha": 5.62341325190349
+ },
+ "rf/brix": {
+  "max_features": 1.0,
+  "min_samples_leaf": 5
+ },
+ "rf/weight": {
+  "max_features": 0.4,
+  "min_samples_leaf": 1
+ },
+ "rf/height": {
+  "max_features": 0.4,
+  "min_samples_leaf": 1
+ },
+ "rf/sideA": {
+  "max_features": 1.0,
+  "min_samples_leaf": 1
+ },
+ "rf/sideB": {
+  "max_features": 0.7,
+  "min_samples_leaf": 1
+ }
+}

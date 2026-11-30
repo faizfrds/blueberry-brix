@@ -68,5 +68,6 @@ public/
   vendor/            onnxruntime-web 1.20.1 (wasm build)
 scripts/export_onnx.py, scripts/fit_height_head.py
 models-src/          fitted head weights
+results/             manuscript figures, tables and predictions (see results/README.md)
 vercel.json          static output dir + COOP/COEP headers for multithreaded wasm
 ```
