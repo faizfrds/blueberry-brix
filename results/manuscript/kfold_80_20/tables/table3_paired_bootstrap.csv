@@ -1,0 +1,41 @@
+Set,Trait,Baseline,ΔMAE baseline − VGG (95% CI),P(VGG lower MAE)
+5-fold CV,SSC,Small CNN (scratch),0.03 (−0.01 to 0.07),0.910
+5-fold CV,SSC,Frozen VGG16-BN + ridge,0.05 (−0.01 to 0.11),0.955
+5-fold CV,SSC,Features + random forest,0.14 (0.08 to 0.20),1.000
+5-fold CV,SSC,Features + ridge,0.12 (0.06 to 0.18),1.000
+5-fold CV,SSC,Training mean,0.35 (0.24 to 0.46),1.000
+5-fold CV,Fresh weight,Small CNN (scratch),−0.04 (−0.05 to −0.03),0.000
+5-fold CV,Fresh weight,Frozen VGG16-BN + ridge,0.03 (0.01 to 0.04),0.999
+5-fold CV,Fresh weight,Features + random forest,−0.01 (−0.02 to 0.01),0.227
+5-fold CV,Fresh weight,Features + ridge,−0.03 (−0.04 to −0.01),0.001
+5-fold CV,Fresh weight,Training mean,0.44 (0.39 to 0.51),1.000
+5-fold CV,Height,Small CNN (scratch),−0.03 (−0.06 to −0.01),0.004
+5-fold CV,Height,Frozen VGG16-BN + ridge,−0.02 (−0.06 to 0.01),0.111
+5-fold CV,Height,Features + random forest,0.01 (−0.02 to 0.05),0.761
+5-fold CV,Height,Features + ridge,−0.03 (−0.06 to 0.01),0.067
+5-fold CV,Height,Training mean,0.42 (0.35 to 0.51),1.000
+5-fold CV,Width,Small CNN (scratch),−0.05 (−0.09 to −0.02),0.001
+5-fold CV,Width,Frozen VGG16-BN + ridge,0.04 (−0.01 to 0.09),0.955
+5-fold CV,Width,Features + random forest,−0.05 (−0.09 to 0.00),0.030
+5-fold CV,Width,Features + ridge,−0.11 (−0.15 to −0.07),0.000
+5-fold CV,Width,Training mean,1.04 (0.90 to 1.19),1.000
+Test,SSC,Small CNN (scratch),0.01 (−0.07 to 0.09),0.578
+Test,SSC,Frozen VGG16-BN + ridge,0.05 (−0.05 to 0.15),0.853
+Test,SSC,Features + random forest,0.06 (−0.04 to 0.17),0.882
+Test,SSC,Features + ridge,0.14 (0.01 to 0.27),0.984
+Test,SSC,Training mean,0.36 (0.15 to 0.56),1.000
+Test,Fresh weight,Small CNN (scratch),−0.01 (−0.03 to 0.00),0.013
+Test,Fresh weight,Frozen VGG16-BN + ridge,0.05 (0.02 to 0.07),1.000
+Test,Fresh weight,Features + random forest,0.01 (−0.01 to 0.03),0.853
+Test,Fresh weight,Features + ridge,−0.01 (−0.03 to 0.01),0.296
+Test,Fresh weight,Training mean,0.57 (0.45 to 0.69),1.000
+Test,Height,Small CNN (scratch),−0.03 (−0.08 to 0.00),0.042
+Test,Height,Frozen VGG16-BN + ridge,−0.03 (−0.10 to 0.05),0.233
+Test,Height,Features + random forest,−0.04 (−0.09 to 0.02),0.087
+Test,Height,Features + ridge,−0.04 (−0.11 to 0.03),0.103
+Test,Height,Training mean,0.45 (0.28 to 0.63),1.000
+Test,Width,Small CNN (scratch),0.03 (−0.02 to 0.08),0.875
+Test,Width,Frozen VGG16-BN + ridge,0.07 (−0.01 to 0.15),0.950
+Test,Width,Features + random forest,−0.03 (−0.10 to 0.04),0.207
+Test,Width,Features + ridge,−0.09 (−0.15 to −0.02),0.006
+Test,Width,Training mean,1.38 (1.07 to 1.70),1.000
