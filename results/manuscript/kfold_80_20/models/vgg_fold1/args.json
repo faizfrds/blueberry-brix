@@ -1,0 +1,1 @@
+{"arch": "vgg16_bn", "size": 160, "epochs": 30, "lr": 0.001, "blr": 0.1, "wd": 0.0001, "bs": 32, "seed": 0, "shift": 0.12, "aug": 1, "out": "runs/kfold/vgg_0", "split": "fold0.json", "eval_every": 2}
