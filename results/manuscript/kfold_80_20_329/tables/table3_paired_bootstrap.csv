@@ -1,0 +1,33 @@
+Set,Trait,Baseline,ΔMAE baseline − small CNN (95% CI),P(small CNN lower MAE)
+5-fold CV,SSC,Frozen VGG16-BN + ridge,−0.01 (−0.07 to 0.05),0.385
+5-fold CV,SSC,Features + ridge,0.09 (0.05 to 0.14),1.000
+5-fold CV,SSC,Features + random forest,0.10 (0.06 to 0.15),1.000
+5-fold CV,SSC,Training mean,0.34 (0.25 to 0.44),1.000
+5-fold CV,Fresh weight,Frozen VGG16-BN + ridge,0.05 (0.03 to 0.06),1.000
+5-fold CV,Fresh weight,Features + ridge,0.00 (−0.01 to 0.01),0.660
+5-fold CV,Fresh weight,Features + random forest,0.02 (0.01 to 0.03),0.998
+5-fold CV,Fresh weight,Training mean,0.46 (0.41 to 0.52),1.000
+5-fold CV,Height,Frozen VGG16-BN + ridge,−0.02 (−0.05 to 0.02),0.180
+5-fold CV,Height,Features + ridge,−0.01 (−0.04 to 0.01),0.146
+5-fold CV,Height,Features + random forest,0.01 (−0.01 to 0.04),0.878
+5-fold CV,Height,Training mean,0.44 (0.36 to 0.52),1.000
+5-fold CV,Width,Frozen VGG16-BN + ridge,0.06 (0.02 to 0.10),0.999
+5-fold CV,Width,Features + ridge,−0.07 (−0.10 to −0.04),0.000
+5-fold CV,Width,Features + random forest,−0.03 (−0.06 to 0.01),0.051
+5-fold CV,Width,Training mean,1.08 (0.95 to 1.22),1.000
+Test,SSC,Frozen VGG16-BN + ridge,0.05 (−0.06 to 0.16),0.846
+Test,SSC,Features + ridge,0.16 (0.05 to 0.26),0.998
+Test,SSC,Features + random forest,0.05 (−0.05 to 0.15),0.852
+Test,SSC,Training mean,0.33 (0.13 to 0.52),1.000
+Test,Fresh weight,Frozen VGG16-BN + ridge,0.05 (0.03 to 0.07),1.000
+Test,Fresh weight,Features + ridge,0.00 (−0.03 to 0.02),0.449
+Test,Fresh weight,Features + random forest,0.01 (−0.01 to 0.04),0.877
+Test,Fresh weight,Training mean,0.55 (0.46 to 0.65),1.000
+Test,Height,Frozen VGG16-BN + ridge,0.03 (−0.04 to 0.10),0.788
+Test,Height,Features + ridge,0.00 (−0.06 to 0.05),0.531
+Test,Height,Features + random forest,0.00 (−0.04 to 0.03),0.475
+Test,Height,Training mean,0.46 (0.32 to 0.62),1.000
+Test,Width,Frozen VGG16-BN + ridge,0.01 (−0.06 to 0.08),0.579
+Test,Width,Features + ridge,−0.10 (−0.17 to −0.03),0.001
+Test,Width,Features + random forest,−0.07 (−0.13 to −0.01),0.009
+Test,Width,Training mean,1.31 (1.06 to 1.59),1.000
