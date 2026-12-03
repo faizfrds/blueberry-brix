@@ -24,11 +24,13 @@
 | Set       | Model                      |   SSC R² |   SSC MAE |   SSC RMSE | Fresh weight R²   |   Fresh weight MAE |   Fresh weight RMSE | Height R²   |   Height MAE |   Height RMSE | Width R²   |   Width MAE |   Width RMSE |
 |:----------|:---------------------------|---------:|----------:|-----------:|:------------------|-------------------:|--------------------:|:------------|-------------:|--------------:|:-----------|------------:|-------------:|
 | Test      | Small CNN (scratch, tuned) |     0.4  |      0.84 |       1.14 | 0.97              |               0.08 |                0.13 | 0.80        |         0.36 |          0.45 | 0.95       |        0.35 |         0.45 |
+| Test      | VGG16-BN (fine-tuned)      |     0.47 |      0.83 |       1.07 | 0.97              |               0.11 |                0.14 | 0.81        |         0.37 |          0.44 | 0.95       |        0.38 |         0.46 |
 | Test      | Frozen VGG16-BN + ridge    |     0.38 |      0.89 |       1.16 | 0.96              |               0.12 |                0.16 | 0.77        |         0.39 |          0.48 | 0.95       |        0.36 |         0.45 |
 | Test      | Features + ridge           |     0.24 |      1    |       1.28 | 0.98              |               0.07 |                0.1  | 0.80        |         0.36 |          0.45 | 0.98       |        0.25 |         0.31 |
 | Test      | Features + random forest   |     0.34 |      0.89 |       1.19 | 0.98              |               0.09 |                0.12 | 0.80        |         0.36 |          0.45 | 0.97       |        0.28 |         0.35 |
 | Test      | Training mean              |     0    |      1.17 |       1.48 | 0.00              |               0.63 |                0.78 | −0.01       |         0.83 |          1.01 | −0.01      |        1.66 |         2.02 |
 | 5-fold CV | Small CNN (scratch, tuned) |     0.46 |      0.88 |       1.16 | 0.96              |               0.09 |                0.15 | 0.79        |         0.38 |          0.47 | 0.93       |        0.37 |         0.47 |
+| 5-fold CV | VGG16-BN (fine-tuned)      |     0.5  |      0.85 |       1.11 | 0.91              |               0.16 |                0.21 | 0.79        |         0.38 |          0.47 | 0.89       |        0.49 |         0.62 |
 | 5-fold CV | Frozen VGG16-BN + ridge    |     0.47 |      0.87 |       1.15 | 0.92              |               0.14 |                0.21 | 0.79        |         0.36 |          0.47 | 0.91       |        0.43 |         0.56 |
 | 5-fold CV | Features + ridge           |     0.38 |      0.97 |       1.24 | 0.95              |               0.09 |                0.15 | 0.80        |         0.36 |          0.46 | 0.95       |        0.3  |         0.41 |
 | 5-fold CV | Features + random forest   |     0.37 |      0.98 |       1.25 | 0.93              |               0.11 |                0.19 | 0.77        |         0.39 |          0.49 | 0.93       |        0.34 |         0.49 |
@@ -40,34 +42,42 @@ Units: SSC °Brix, weight g, height and width mm. Full table with CIs for all si
 
 | Set       | Trait        | Baseline                 | ΔMAE baseline − small CNN (95% CI)   |   P(small CNN lower MAE) |
 |:----------|:-------------|:-------------------------|:-------------------------------------|-------------------------:|
+| 5-fold CV | SSC          | VGG16-BN (fine-tuned)    | −0.03 (−0.08 to 0.02)                |                    0.141 |
 | 5-fold CV | SSC          | Frozen VGG16-BN + ridge  | −0.01 (−0.07 to 0.05)                |                    0.385 |
 | 5-fold CV | SSC          | Features + ridge         | 0.09 (0.05 to 0.14)                  |                    1     |
 | 5-fold CV | SSC          | Features + random forest | 0.10 (0.06 to 0.15)                  |                    1     |
 | 5-fold CV | SSC          | Training mean            | 0.34 (0.25 to 0.44)                  |                    1     |
+| 5-fold CV | Fresh weight | VGG16-BN (fine-tuned)    | 0.07 (0.06 to 0.08)                  |                    1     |
 | 5-fold CV | Fresh weight | Frozen VGG16-BN + ridge  | 0.05 (0.03 to 0.06)                  |                    1     |
 | 5-fold CV | Fresh weight | Features + ridge         | 0.00 (−0.01 to 0.01)                 |                    0.66  |
 | 5-fold CV | Fresh weight | Features + random forest | 0.02 (0.01 to 0.03)                  |                    0.998 |
 | 5-fold CV | Fresh weight | Training mean            | 0.46 (0.41 to 0.52)                  |                    1     |
+| 5-fold CV | Height       | VGG16-BN (fine-tuned)    | 0.00 (−0.03 to 0.03)                 |                    0.519 |
 | 5-fold CV | Height       | Frozen VGG16-BN + ridge  | −0.02 (−0.05 to 0.02)                |                    0.18  |
 | 5-fold CV | Height       | Features + ridge         | −0.01 (−0.04 to 0.01)                |                    0.146 |
 | 5-fold CV | Height       | Features + random forest | 0.01 (−0.01 to 0.04)                 |                    0.878 |
 | 5-fold CV | Height       | Training mean            | 0.44 (0.36 to 0.52)                  |                    1     |
+| 5-fold CV | Width        | VGG16-BN (fine-tuned)    | 0.13 (0.09 to 0.16)                  |                    1     |
 | 5-fold CV | Width        | Frozen VGG16-BN + ridge  | 0.06 (0.02 to 0.10)                  |                    0.999 |
 | 5-fold CV | Width        | Features + ridge         | −0.07 (−0.10 to −0.04)               |                    0     |
 | 5-fold CV | Width        | Features + random forest | −0.03 (−0.06 to 0.01)                |                    0.051 |
 | 5-fold CV | Width        | Training mean            | 1.08 (0.95 to 1.22)                  |                    1     |
+| Test      | SSC          | VGG16-BN (fine-tuned)    | −0.01 (−0.08 to 0.06)                |                    0.37  |
 | Test      | SSC          | Frozen VGG16-BN + ridge  | 0.05 (−0.06 to 0.16)                 |                    0.846 |
 | Test      | SSC          | Features + ridge         | 0.16 (0.05 to 0.26)                  |                    0.998 |
 | Test      | SSC          | Features + random forest | 0.05 (−0.05 to 0.15)                 |                    0.852 |
 | Test      | SSC          | Training mean            | 0.33 (0.13 to 0.52)                  |                    1     |
+| Test      | Fresh weight | VGG16-BN (fine-tuned)    | 0.03 (0.02 to 0.05)                  |                    1     |
 | Test      | Fresh weight | Frozen VGG16-BN + ridge  | 0.05 (0.03 to 0.07)                  |                    1     |
 | Test      | Fresh weight | Features + ridge         | 0.00 (−0.03 to 0.02)                 |                    0.449 |
 | Test      | Fresh weight | Features + random forest | 0.01 (−0.01 to 0.04)                 |                    0.877 |
 | Test      | Fresh weight | Training mean            | 0.55 (0.46 to 0.65)                  |                    1     |
+| Test      | Height       | VGG16-BN (fine-tuned)    | 0.01 (−0.03 to 0.05)                 |                    0.668 |
 | Test      | Height       | Frozen VGG16-BN + ridge  | 0.03 (−0.04 to 0.10)                 |                    0.788 |
 | Test      | Height       | Features + ridge         | 0.00 (−0.06 to 0.05)                 |                    0.531 |
 | Test      | Height       | Features + random forest | 0.00 (−0.04 to 0.03)                 |                    0.475 |
 | Test      | Height       | Training mean            | 0.46 (0.32 to 0.62)                  |                    1     |
+| Test      | Width        | VGG16-BN (fine-tuned)    | 0.03 (−0.03 to 0.09)                 |                    0.838 |
 | Test      | Width        | Frozen VGG16-BN + ridge  | 0.01 (−0.06 to 0.08)                 |                    0.579 |
 | Test      | Width        | Features + ridge         | −0.10 (−0.17 to −0.03)               |                    0.001 |
 | Test      | Width        | Features + random forest | −0.07 (−0.13 to −0.01)               |                    0.009 |

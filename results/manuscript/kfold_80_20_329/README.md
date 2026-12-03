@@ -1,6 +1,6 @@
 # Small CNN, tuned, on 329 berries (80/20 split with 5-fold CV)
 
-This folder repeats the `kfold_80_20/` design with berries 251–300 added (berry 287 has no photos). That makes 329 berries in total. Only the small CNN trained from scratch was retrained and tuned. VGG16-BN was **not** rerun on the 329 berries, and the other packages are unchanged.
+This folder repeats the `kfold_80_20/` design with berries 251–300 added (berry 287 has no photos). That makes 329 berries in total. The small CNN trained from scratch was retrained and tuned. VGG16-BN was retrained afterwards with its usual recipe (no tuning) on the same folds; see "VGG16-BN on 329 berries" below. The other packages are unchanged.
 
 ## Data
 
@@ -49,6 +49,27 @@ This folder repeats the `kfold_80_20/` design with berries 251–300 added (berr
 
 The full tables, with every model, RMSE and paired comparisons, are in `tables/results_tables.md`. The figures in `figures/` use the same names as the other packages.
 
+## VGG16-BN on 329 berries (added 2026-12-03)
+
+VGG16-BN was retrained with the same recipe as `../kfold_80_20/`: ImageNet init, 30 epochs, seed 0, no tuning. It used the same 5 folds and was scored once on the same 66 test berries. Best epochs were 12, 22, 12, 30 and 30.
+
+| Trait | VGG16-BN test, n = 66: R² / MAE | Small CNN test: R² / MAE | VGG16-BN 5-fold CV, n = 263: R² / MAE | Small CNN CV: R² / MAE |
+|---|---|---|---|---|
+| SSC (°Brix) | 0.47 (0.26 to 0.62) / 0.83 | 0.40 (0.14 to 0.59) / 0.84 | 0.50 (0.41 to 0.59) / 0.85 | 0.46 (0.37 to 0.54) / 0.88 |
+| Fresh weight (g) | 0.97 / 0.11 | 0.97 / 0.08 | 0.91 / 0.16 | 0.96 / 0.09 |
+| Height (mm) | 0.81 / 0.37 | 0.80 / 0.36 | 0.79 / 0.38 | 0.79 / 0.38 |
+| Width (mm) | 0.95 / 0.38 | 0.95 / 0.35 | 0.89 / 0.49 | 0.93 / 0.37 |
+
+- **SSC: VGG16-BN is slightly ahead in R², but it is not clearly better.**
+  - MAE is essentially the same. The paired ΔMAE (VGG16-BN minus small CNN) is −0.01 °Brix on test (CI −0.08 to 0.06) and −0.03 on CV (CI −0.08 to 0.02).
+  - The R² gap comes from VGG16-BN making fewer large errors (RMSE 1.07 vs 1.14 on test), not from smaller typical errors.
+- **Size: the small CNN is better.** For weight it wins on both test and CV. For width it wins clearly on CV (ΔMAE 0.13 mm, CI 0.09 to 0.16).
+- **Same berries:**
+  - On the original 56 test berries, VGG16-BN scores R² 0.55 / MAE 0.74, against 0.50 / 0.78 for the 280-berry VGG16-BN. That is a small gain, within the noise of a 56-berry set.
+  - On the 224 original development berries, both versions score the same (R² 0.52 / MAE 0.83).
+  - VGG16-BN also struggles on the new batch: test R² 0.01 (n = 10), CV 0.41.
+- **The overall conclusion is unchanged.** On 329 berries, fine-tuned VGG16-BN and the small CNN are statistically tied for SSC, and the small CNN is better or tied for size, with about a tenth of the weights. Every table and figure in `tables/` and `figures/` now includes VGG16-BN.
+
 ## How to read this
 
 1. **The extra 49 berries did not make SSC prediction more accurate.** The fairest check uses the berries that both models were scored on:
@@ -87,8 +108,9 @@ The full tables, with every model, RMSE and paired comparisons, are in `tables/r
 
 - `tables/`, `figures/`: same layout as `../kfold_80_20/`. Table 1 is the small CNN here, and the paired comparisons are baseline minus small CNN.
 - `predictions/`: `<model>_cv.csv` (263 out-of-fold berries), `<model>_test.csv` (5-fold mean on 66 berries), `per_fold_metrics.csv` and `per_fold_summary.csv`.
-- `models/scnn_fold1..5/`: checkpoint (`best.pt`), args, log, normalisation stats and the per-fold predictions.
+- `models/scnn_fold1..5/`, `models/vgg_fold1..5/`: checkpoint (`best.pt`), args, log, normalisation stats and the per-fold predictions.
 - `search/`: validation predictions and logs for each setting and fold, and `search_comparison.txt`.
 - `code/`:
+  - `train.py` (VGG16-BN, with NaN masking and resume), `vgg329.sh`;
   - `train_scratch.py`, with `--drop`, `--wbrix` and `--width` options and the NaN masking;
   - `make_kfold329.py`, `search.sh`, `final329.sh`, `post329.sh`, `cmp_search.py`, `agg_kfold.py`, `metrics.py`, `tables329.py`, `plotsKF.py`, `baselines_feat.py`, `frozen.py`.

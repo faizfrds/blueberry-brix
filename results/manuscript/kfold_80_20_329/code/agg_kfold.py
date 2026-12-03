@@ -3,7 +3,7 @@ checkpoint chosen on that same held-out fold) saved as *_val.csv; test predictio
 Also per-fold metrics (mean +/- SD over folds)."""
 import os,sys,json,numpy as np,pandas as pd
 OUT='kf_preds'; os.makedirs(OUT,exist_ok=True)
-SRC={'smallcnn':'runs/scnn_{k}/pred','frozenvgg':'preds_kf/fold{k}/frozenvgg','rf':'preds_kf/fold{k}/rf','ridge':'preds_kf/fold{k}/ridge','mean':'preds_kf/fold{k}/mean'}
+SRC={'smallcnn':'runs/scnn_{k}/pred','vgg':'runs/vgg_{k}/pred','frozenvgg':'preds_kf/fold{k}/frozenvgg','rf':'preds_kf/fold{k}/rf','ridge':'preds_kf/fold{k}/ridge','mean':'preds_kf/fold{k}/mean'}
 TR=['brix','weight','height','sideA','sideB','width']
 def met(d,t):
     x=d[[t,t+'_true']].dropna(); e=x[t]-x[t+'_true']; return 1-(e**2).sum()/((x[t+'_true']-x[t+'_true'].mean())**2).sum(), e.abs().mean()
