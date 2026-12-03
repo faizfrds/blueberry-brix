@@ -1,0 +1,1 @@
+{"arch": "smallcnn", "size": 160, "epochs": 120, "lr": 0.001, "blr": 1.0, "wd": 0.0001, "bs": 32, "seed": 0, "shift": 0.12, "aug": 1, "out": "runs/lc_scnn_0.5_f2", "split": "fold2.json", "eval_every": 2, "drop": 0.3, "wbrix": 2.0, "width": 1.0, "frac": 0.5, "fseed": 0}

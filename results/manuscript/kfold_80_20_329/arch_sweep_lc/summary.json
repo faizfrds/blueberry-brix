@@ -1,0 +1,17 @@
+{
+ "params": {
+  "Small CNN (scratch)": 1471141,
+  "VGG16-BN (ImageNet, fine-tuned)": 14725701,
+  "ResNet-18 (ImageNet, fine-tuned)": 11179077,
+  "EfficientNet-B0 (ImageNet, fine-tuned)": 4013953,
+  "GoogLeNet (ImageNet, fine-tuned)": 5605029,
+  "AlexNet (ImageNet, fine-tuned)": 2470981
+ },
+ "cv_fold_wins_vs_smallcnn": {
+  "AlexNet (ImageNet, fine-tuned)": 3,
+  "EfficientNet-B0 (ImageNet, fine-tuned)": 1,
+  "GoogLeNet (ImageNet, fine-tuned)": 3,
+  "ResNet-18 (ImageNet, fine-tuned)": 2,
+  "VGG16-BN (ImageNet, fine-tuned)": 4
+ }
+}
