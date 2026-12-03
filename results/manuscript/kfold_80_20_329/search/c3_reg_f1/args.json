@@ -1,0 +1,1 @@
+{"arch": "smallcnn", "size": 160, "epochs": 60, "lr": 0.001, "blr": 1.0, "wd": 0.001, "bs": 32, "seed": 0, "shift": 0.12, "aug": 1, "out": "runs/search/c3_reg_f0", "split": "fold0.json", "eval_every": 2, "drop": 0.5, "wbrix": 2.0, "width": 1.0}
