@@ -1,4 +1,5 @@
-"""Main manuscript figure for the tuned small CNN on 329 berries.
+"""Main manuscript figure for the tuned small CNN on 329 berries
+(and, with --model vgg, the same figure for VGG16-BN on the same folds).
 
 Predicted vs measured (1:1 line) and residuals vs measured for SSC, fresh
 weight, height and width. Same style as manuscript/code/plots.py (the VGG16-BN
@@ -10,9 +11,11 @@ Writes two versions:
                                                            (test drawn on top)
 In each, the residual bias, 95% limits and slope use the berries shown.
 
-Usage: python plot_main_fig_smallcnn.py <predictions_dir> <output_dir>
-  predictions_dir holds smallcnn_test.csv (5-fold mean on 66 test berries)
-  and smallcnn_cv.csv (263 out-of-fold development berries).
+For --model vgg the files are named ..._vgg16bn329 and ..._vgg16bn329_test_cv.
+
+Usage: python plot_main_fig_smallcnn.py <predictions_dir> <output_dir> [--model smallcnn|vgg]
+  predictions_dir holds <model>_test.csv (5-fold mean on 66 test berries)
+  and <model>_cv.csv (263 out-of-fold development berries).
 """
 import os, sys
 import numpy as np, pandas as pd, matplotlib
@@ -73,12 +76,14 @@ def panel(ax1, ax2, D, sets, k, name, u):
     return dict(trait=k, n=len(xs), bias=b, loa=1.96 * sd, slope=sl)
 
 
-def main(pred_dir, out_dir):
+STEM = {'smallcnn': 'fig_all_traits_pred_resid_smallcnn329', 'vgg': 'fig_all_traits_pred_resid_vgg16bn329'}
+
+
+def main(pred_dir, out_dir, model='smallcnn'):
     os.makedirs(out_dir, exist_ok=True)
-    D = {'test': pd.read_csv(os.path.join(pred_dir, 'smallcnn_test.csv')),
-         'cv': pd.read_csv(os.path.join(pred_dir, 'smallcnn_cv.csv'))}
-    for stem, sets in [('fig_all_traits_pred_resid_smallcnn329', ['test']),
-                       ('fig_all_traits_pred_resid_smallcnn329_test_cv', ['cv', 'test'])]:
+    D = {'test': pd.read_csv(os.path.join(pred_dir, f'{model}_test.csv')),
+         'cv': pd.read_csv(os.path.join(pred_dir, f'{model}_cv.csv'))}
+    for stem, sets in [(STEM[model], ['test']), (STEM[model] + '_test_cv', ['cv', 'test'])]:
         f, ax = plt.subplots(4, 2, figsize=(7.2, 13.5), constrained_layout=True)
         for i, (k, name, u) in enumerate(TR):
             r = panel(ax[i, 0], ax[i, 1], D, sets, k, f'{"ABCD"[i]}  {name}', u)
@@ -89,4 +94,6 @@ def main(pred_dir, out_dir):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    a = sys.argv[1:]
+    model = a[a.index('--model') + 1] if '--model' in a else 'smallcnn'
+    main(a[0], a[1], model)
