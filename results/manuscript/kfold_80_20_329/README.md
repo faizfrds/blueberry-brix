@@ -70,6 +70,20 @@ VGG16-BN was retrained with the same recipe as `../kfold_80_20/`: ImageNet init,
   - VGG16-BN also struggles on the new batch: test R² 0.01 (n = 10), CV 0.41.
 - **The overall conclusion is unchanged.** On 329 berries, fine-tuned VGG16-BN and the small CNN are statistically tied for SSC, and the small CNN is better or tied for size, with about a tenth of the weights. Every table and figure in `tables/` and `figures/` now includes VGG16-BN.
 
+## Main figure for the small CNN (added 2026-12-07)
+
+`../figures/fig_all_traits_pred_resid_smallcnn329.{png,pdf}` is the manuscript's main figure (predicted vs measured with 1:1 line, and residuals vs measured, for SSC, fresh weight, height and width) redrawn for this package's small CNN. It shows only the 66 test berries (the 5-fold mean prediction), in the same style as the VGG16-BN version. The VGG16-BN figure is unchanged at `../figures/fig_all_traits_pred_resid.*`, with an identical copy named `fig_all_traits_pred_resid_vgg16bn280.*`.
+
+| Trait (test, n = 66) | R² / MAE / RMSE | Bias | 95% limits | Residual slope |
+|---|---|---|---|---|
+| SSC (°Brix) | 0.40 / 0.84 / 1.14 | +0.15 | ±2.24 | −0.57 |
+| Fresh weight (g), n = 64 | 0.97 / 0.08 / 0.13 | −0.03 | ±0.24 | −0.10 |
+| Height (mm) | 0.80 / 0.36 / 0.45 | −0.03 | ±0.88 | −0.18 |
+| Width (mm) | 0.95 / 0.35 / 0.45 | −0.01 | ±0.88 | −0.12 |
+
+- `fig_all_traits_pred_resid_smallcnn329_test_cv.*` adds the 263 out-of-fold CV berries (orange) behind the test berries, with the residual statistics pooled over all 329. It is the same data as `figures/fig_all_traits_pred_resid.*` in this folder, but with the test berries drawn on top so they are visible.
+- Made by `code/plot_main_fig_smallcnn.py predictions ../figures`.
+
 ## How to read this
 
 1. **The extra 49 berries did not make SSC prediction more accurate.** The fairest check uses the berries that both models were scored on:
@@ -113,4 +127,4 @@ VGG16-BN was retrained with the same recipe as `../kfold_80_20/`: ImageNet init,
 - `code/`:
   - `train.py` (VGG16-BN, with NaN masking and resume), `vgg329.sh`;
   - `train_scratch.py`, with `--drop`, `--wbrix` and `--width` options and the NaN masking;
-  - `make_kfold329.py`, `search.sh`, `final329.sh`, `post329.sh`, `cmp_search.py`, `agg_kfold.py`, `metrics.py`, `tables329.py`, `plotsKF.py`, `baselines_feat.py`, `frozen.py`.
+  - `make_kfold329.py`, `search.sh`, `final329.sh`, `post329.sh`, `cmp_search.py`, `agg_kfold.py`, `metrics.py`, `tables329.py`, `plotsKF.py`, `plot_main_fig_smallcnn.py`, `baselines_feat.py`, `frozen.py`.
