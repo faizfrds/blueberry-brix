@@ -83,6 +83,16 @@ VGG16-BN was retrained with the same recipe as `../kfold_80_20/`: ImageNet init,
 
 - `fig_all_traits_pred_resid_smallcnn329_test_cv.*` adds the 263 out-of-fold CV berries (orange) behind the test berries, with the residual statistics pooled over all 329. It is the same data as `figures/fig_all_traits_pred_resid.*` in this folder, but with the test berries drawn on top so they are visible.
 - Made by `code/plot_main_fig_smallcnn.py predictions ../figures`.
+- **Matching VGG16-BN figures (added 2026-12-07):** `../figures/fig_all_traits_pred_resid_vgg16bn329.*` (66 test berries) and `..._vgg16bn329_test_cv.*` use the VGG16-BN predictions from this package's 5 folds (`predictions/vgg_test.csv`, `vgg_cv.csv`; no retraining). Made by `code/plot_main_fig_smallcnn.py predictions ../figures --model vgg`. The 280-berry VGG16-BN figure is unchanged.
+
+| Trait (test, n = 66) | VGG16-BN R² / MAE | Bias | 95% limits | Residual slope |
+|---|---|---|---|---|
+| SSC (°Brix) | 0.47 / 0.83 | 0.00 | ±2.11 | −0.51 |
+| Fresh weight (g), n = 64 | 0.97 / 0.11 | −0.10 | ±0.20 | −0.06 |
+| Height (mm) | 0.81 / 0.37 | −0.13 | ±0.84 | −0.13 |
+| Width (mm) | 0.95 / 0.38 | −0.24 | ±0.78 | −0.08 |
+
+  VGG16-BN still under-predicts size slightly (width bias −0.24 mm, weight −0.10 g), where the small CNN's bias is about 0. Its SSC residual slope is a little less steep (−0.51 vs −0.57).
 
 ## How to read this
 

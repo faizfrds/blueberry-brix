@@ -50,7 +50,7 @@ The same file names appear in `manuscript/figures/`, `manuscript/split_75_20_5/f
 | File | What it shows |
 |---|---|
 | `fig_all_traits_pred_resid` | Main figure. Predicted vs measured (with 1:1 line) and residuals vs measured for SSC, weight, height and width, test and validation berries |
-| `fig_all_traits_pred_resid_smallcnn329` (in `manuscript/figures/`) | The main figure for the tuned small CNN on 329 berries, 66 test berries; `_test_cv` adds the 263 CV berries. `fig_all_traits_pred_resid_vgg16bn280` is a clearly named copy of the VGG16-BN main figure |
+| `fig_all_traits_pred_resid_smallcnn329` (in `manuscript/figures/`) | The main figure for the tuned small CNN on 329 berries, 66 test berries; `_test_cv` adds the 263 CV berries. `fig_all_traits_pred_resid_vgg16bn280` is a clearly named copy of the VGG16-BN main figure, and `fig_all_traits_pred_resid_vgg16bn329` (+ `_test_cv`) is VGG16-BN on the 329-berry folds in the small CNN layout |
 | `fig_brix_pred_resid` | SSC only. Shows the compression toward the mean (over-predicts low-SSC fruit, under-predicts high-SSC fruit) |
 | `fig_weight_pred_resid`, `fig_height_pred_resid`, `fig_width_pred_resid` | The same panel for each size trait |
 | `fig_sideA_pred_resid`, `fig_sideB_pred_resid` | The two individual width measurements (side A, side B) that are averaged into width |
