@@ -12,6 +12,9 @@ All results use the **280-berry dataset** (berries 1–250 and 301–330; split 
 | `tables/table3_paired_bootstrap.csv` | Paired MAE differences vs VGG16-BN with CIs |
 | `tables/tableS1_all_models_all_traits_with_CI.csv` | Every model × trait × set, with CIs |
 | `figures/fig_all_traits_pred_resid.*` | Main figure: predicted vs measured + residuals, 4 traits (PNG 300 dpi + PDF) |
+| `figures/fig_all_traits_pred_resid_vgg16bn280.*` | Identical copy of the figure above, named so it is clearly the VGG16-BN (280 berries, 56 test) version |
+| `figures/fig_all_traits_pred_resid_smallcnn329.*` | **Same main figure for the tuned small CNN on 329 berries**, 66 test berries only (5-fold mean). Made by `kfold_80_20_329/code/plot_main_fig_smallcnn.py` |
+| `figures/fig_all_traits_pred_resid_smallcnn329_test_cv.*` | The small CNN figure with the 263 out-of-fold CV berries added behind the test berries |
 | `figures/fig_<trait>_pred_resid.*` | The same figure for each trait on its own, including side A and side B |
 | `figures/fig_baseline_comparison_mae.*` | MAE with 95% CI for every model |
 | `predictions/` | Per-berry predictions for every model, hyperparameters, small-CNN log |

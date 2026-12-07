@@ -1,0 +1,11 @@
+% Compile on its own: pdflatex fig_model_architectures_standalone.tex
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{img/}{img/img/}{./}{figures/img/}{figures/model_architectures/img/}{model_architectures/img/}}
+\begin{document}
+\input{fig_model_architectures_tikz}
+\end{document}
