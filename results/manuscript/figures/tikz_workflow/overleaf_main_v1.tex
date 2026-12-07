@@ -1,0 +1,204 @@
+\documentclass{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{graphicx,textcomp,tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+% ---------------------------------------------------------------------------
+% Workflow / architecture figure: fine-tuned VGG16-BN for blueberry SSC and size
+% TikZ picture only, for \input{} inside a figure environment.
+%
+% Preamble needs:  \usepackage{tikz,graphicx,textcomp}
+%                  \usetikzlibrary{arrows.meta}
+% Images: set \workflowimgdir before \input if the img/ folder is elsewhere,
+%   e.g. \newcommand{\workflowimgdir}{figures/tikz_workflow/img}
+% Drawn at its natural size of 180 mm x 150 mm (double column). To fit another
+% width use \resizebox{\textwidth}{!}{\input{fig_workflow_vgg16bn_tikz}}.
+%
+% Every number is from manuscript/methods.md, kfold_80_20/README.md and
+% kfold_80_20/code/train.py (retrained 280-berry VGG16-BN).
+% ---------------------------------------------------------------------------
+\providecommand{\workflowimgdir}{img}%
+\begingroup
+\definecolor{wfInk}{HTML}{222222}%
+\definecolor{wfMute}{HTML}{5A5A5A}%
+\definecolor{wfLine}{HTML}{9A9A9A}%
+\definecolor{wfPanel}{HTML}{F4F4F2}%
+\definecolor{wfAcc}{HTML}{3D6A8A}%
+\definecolor{wfAccL}{HTML}{C9D9E5}%
+\definecolor{wfAccM}{HTML}{8FB0C8}%
+\definecolor{wfPool}{HTML}{4A4A4A}%
+\definecolor{wfHead}{HTML}{D9A441}%
+\definecolor{wfHeadL}{HTML}{F3E3BF}%
+\definecolor{wfHeadD}{HTML}{A6761D}%
+\definecolor{wfFold}{HTML}{E6A23C}%
+\definecolor{wfFruit}{HTML}{2F3A52}%
+\newcommand{\wfx}{\texttimes}%
+\newcommand{\wfarr}{\textrightarrow}%
+\newcommand{\wfexp}[1]{10\textsuperscript{\textminus#1}}%
+% slab: x, width, height, fill (pseudo-3D box standing on the baseline y = 63)
+\newcommand{\wfslab}[4]{%
+  \pgfmathsetmacro{\wfdx}{0.55*0.26*#3}\pgfmathsetmacro{\wfdy}{0.42*0.26*#3}%
+  \filldraw[fill=#4, draw=white, line width=0.3mm*0.35]
+    (#1,63+#3) -- ++(\wfdx,\wfdy) -- ++(#2,0) -- (#1+#2,63+#3) -- cycle
+    (#1+#2,63) -- ++(\wfdx,\wfdy) -- ++(0,#3) -- (#1+#2,63+#3) -- cycle
+    (#1,63) rectangle ++(#2,#3);}%
+% hsp: drawn height of a feature map of spatial size #1 (160 -> 5 px)
+\newcommand{\wfh}[1]{(3.5+15.5*(#1/160)^0.6)}%
+% block: x0, number of convs, layer thickness, input size
+\newcommand{\wfblock}[4]{%
+  \pgfmathsetmacro{\wfhh}{\wfh{#4}}\pgfmathsetmacro{\wfhp}{\wfh{#4/2}}%
+  \foreach \j in {1,...,#2}{%
+    \pgfmathsetmacro{\wfxx}{#1+(\j-1)*(#3+0.15)}%
+    \pgfmathparse{isodd(\j)}%
+    \ifnum\pgfmathresult=1 \wfslab{\wfxx}{#3}{\wfhh}{wfAccM}\else\wfslab{\wfxx}{#3}{\wfhh}{wfAcc}\fi}%
+  \pgfmathsetmacro{\wfxp}{#1+#2*(#3+0.15)}%
+  \wfslab{\wfxp}{0.9}{\wfhp}{wfPool}}%
+\begin{tikzpicture}[x=1mm, y=1mm, font=\sffamily, every node/.style={inner sep=0pt, outer sep=0pt},
+  txt/.style={font=\sffamily\fontsize{5.6}{7.6}\selectfont, text=wfMute, align=left, anchor=north west},
+  sml/.style={font=\sffamily\fontsize{5.2}{6.5}\selectfont, text=wfMute, align=center, anchor=north},
+  tiny/.style={font=\sffamily\fontsize{5.0}{6}\selectfont, text=wfMute},
+  ptitle/.style={font=\sffamily\bfseries\fontsize{6.8}{8}\selectfont, text=wfInk, anchor=north west},
+  sect/.style={font=\sffamily\bfseries\fontsize{7.2}{8}\selectfont, text=wfMute, anchor=north west},
+  letter/.style={font=\sffamily\bfseries\fontsize{9}{10}\selectfont, text=wfInk, anchor=north west},
+  flow/.style={-{Stealth[length=1.6mm, width=1.2mm]}, draw=wfLine, line width=0.32mm},
+  panel/.style={fill=wfPanel, draw=none, rounded corners=1.6mm}]
+\useasboundingbox (0,0) rectangle (180,150);
+\newcommand{\wfpanel}[5]{\fill[panel] (#1,#2) rectangle ++(#3,#4);
+  \node[ptitle] at (#1+2.2,#2+#4-2.0) {#5};}
+
+% =============================== (a) =====================================
+\node[letter] at (1.5,148.5) {a};
+\node[sect] at (6.5,147.9) {Image acquisition and preprocessing};
+
+% a1 image capture
+\wfpanel{4}{101}{54}{41}{1\ \ Image capture}
+\filldraw[fill=white!60!wfPanel, draw=wfLine, line width=0.21mm] (9,116) rectangle (53,135);
+\filldraw[fill=black!8, draw=black!29, line width=0.18mm, rounded corners=0.8mm] (11.5,118.5) rectangle ++(9,14);
+\node[font=\sffamily\itshape\fontsize{5.2}{6}\selectfont, text=wfMute] at (16,125.5) {\#41};
+\fill[wfFruit] (30,124.5) circle (3.4);
+\fill[black!83] (38.5,118.2) rectangle ++(12,14.6);
+\foreach \c [count=\i from 0] in {735244,C29682,627A9D,576C43,8580B1,67BDAA,D67E2C,505BA6,C15A63,5E3C6C,
+  9DBC40,E0A32E,383D96,469449,AF363C,E7C71F,BB5695,0885A1,F3F3F2,C8C8C8,A0A0A0,7A7A7A,555555,343434}{
+  \pgfmathtruncatemacro{\r}{\i/4}\pgfmathtruncatemacro{\q}{mod(\i,4)}
+  \definecolor{wfSw}{HTML}{\c}
+  \fill[wfSw] (39.3+\q*2.65, 132-\r*2.25-2.25) rectangle ++(2.2,1.85);}
+\node[sml, font=\sffamily\fontsize{5}{6}\selectfont] at (16,115) {bag};
+\node[sml, font=\sffamily\fontsize{5}{6}\selectfont] at (30,115) {fruit};
+\node[sml, font=\sffamily\fontsize{5}{6}\selectfont] at (44.5,115) {colour card};
+\node[txt] at (6.2,111.4) {iPhone 13, 3024\,\wfx\,4032 px\\280 fruit \wfx\ \textasciitilde6 views (fruit rotated)\\= 1,680 photographs};
+
+% a2 card-scaled crop
+\wfpanel{62}{101}{56}{41}{2\ \ Card-scaled crop}
+\filldraw[fill=white!60!wfPanel, draw=wfLine, line width=0.21mm] (65.5,113) rectangle (92.5,135);
+\fill[wfFruit] (74.5,123) circle (3.0);
+\fill[black!83] (81.5,116) rectangle ++(8,15);
+\draw[wfAcc, line width=0.25mm] (90.7,116) -- (90.7,131) (90.1,116) -- (91.3,116) (90.1,131) -- (91.3,131);
+\node[font=\sffamily\itshape\fontsize{6}{7}\selectfont, text=wfAcc, anchor=west] at (91.2,123.5) {h};
+\draw[wfAcc, line width=0.25mm, dash pattern=on 0.7mm off 0.42mm] (68.601,117.101) rectangle ++(11.798,11.798);
+\node[font=\sffamily\fontsize{5.2}{6}\selectfont, text=wfAcc, anchor=south] at (74.5,129.5) {0.7865 h};
+\draw[flow] (94,124) -- (99.5,124);
+\node[anchor=south west] at (100,117) {\includegraphics[width=14mm,height=14mm]{\workflowimgdir/crop160}};
+\draw[wfLine, line width=0.14mm] (100,117) rectangle ++(14,14);
+\node[sml] at (107,116) {160\,\wfx\,160};
+\node[txt] at (64.2,111.2) {Card and fruit found by thresholding.\\Crop side tied to card height: same\\pixel scale (mm/px) in every image.};
+
+% a3 augmentation
+\wfpanel{122}{101}{54}{41}{3\ \ Augmentation (training only)}
+\foreach \k [count=\i from 0] in {1,2,3}{
+  \node[anchor=south west] at (126+\i*16,120) {\includegraphics[width=13.5mm,height=13.5mm]{\workflowimgdir/aug\k}};
+  \draw[wfLine, line width=0.14mm] (126+\i*16,120) rectangle ++(13.5,13.5);}
+\node[txt] at (124.2,117) {Rotation \textpm180\textdegree\quad Translation $\leq$ 12\,\%\\Horizontal / vertical flips\\Colour jitter (B 0.15, C 0.10, S 0.05, H 0.01)\\Gaussian blur (\textit{p} = 0.2)\quad No scaling};
+\draw[flow] (58.4,121.5) -- (61.6,121.5);
+\draw[flow] (118.4,121.5) -- (121.6,121.5);
+
+% =============================== (b) =====================================
+\node[letter] at (1.5,96.5) {b};
+\node[sect] at (6.5,95.9) {Fine-tuned VGG16-BN regression network};
+\fill[panel] (4,47) rectangle ++(172,43);
+\node[anchor=south west] at (8,63) {\includegraphics[width=15mm,height=15mm]{\workflowimgdir/crop160}};
+\draw[wfLine, line width=0.14mm] (8,63) rectangle ++(15,15);
+\node[sml, font=\sffamily\fontsize{5.4}{6.8}\selectfont] at (15.5,61.7) {Input\\160\,\wfx\,160\,\wfx\,3};
+\draw[flow] (23.5,70.5) -- (28.6,70.5);
+% backbone: x0, convs, thickness (64:1.3, 128:1.75, 256:2.25, 512:2.75 mm), input size
+\wfblock{29}{2}{1.3}{160}
+\wfblock{40.4}{2}{1.75}{80}
+\wfblock{52.7}{3}{2.25}{40}
+\wfblock{68.4}{3}{2.75}{20}
+\wfblock{85.6}{3}{2.75}{10}
+\foreach \cx/\n/\ch/\sz/\szh [count=\b] in {30.9/2/64/160/80, 42.75/2/128/80/40, 56.75/3/256/40/20, 73.2/3/512/20/10, 90.4/3/512/10/5}
+  \node[sml, font=\sffamily\fontsize{5}{6.3}\selectfont] at (\cx,61.7) {Block \b\\\n\wfx\ conv \ch\\\sz\ \wfarr\ \szh};
+\node[font=\sffamily\fontsize{5.6}{7}\selectfont\bfseries, text=wfAcc, anchor=north] at (62.1,87.8)
+  {VGG16-BN backbone \textperiodcentered\ 13 conv layers \textperiodcentered\ ImageNet-1k initialisation \textperiodcentered\ fine-tuned end to end (lr 1\,\wfx\,\wfexp{4})};
+\draw[wfAcc, line width=0.18mm] (29,84.4) -- (29,85.2) -- (97.2,85.2) -- (97.2,84.4);
+\node[tiny, anchor=south west] at (98.7,70.8) {5\,\wfx\,5\,\wfx\,512};
+% head
+\draw[flow] (97.8,68) -- (108.6,68);
+\foreach \i in {0,...,9} \filldraw[fill=wfHeadL, draw=white, line width=0.12mm] (109.2,63+\i*1.8) rectangle ++(2.6,1.8);
+\node[sml] at (110.5,61.7) {GAP\\512};
+\draw[flow] (112.4,72) -- (118.6,72);
+\foreach \i in {0,...,9}{
+  \pgfmathtruncatemacro{\m}{mod(\i,3)}
+  \ifnum\m=0
+    \filldraw[fill=white, draw=white, line width=0.12mm] (119.2,63+\i*1.8) rectangle ++(2.6,1.8);
+    \draw[wfLine, line width=0.1mm, dash pattern=on 0.35mm off 0.28mm] (119.2,63+\i*1.8) rectangle ++(2.6,1.8);
+  \else
+    \filldraw[fill=wfHeadL, draw=white, line width=0.12mm] (119.2,63+\i*1.8) rectangle ++(2.6,1.8);
+  \fi}
+\node[sml] at (120.5,61.7) {Dropout\\\textit{p} = 0.3};
+\foreach \i in {0,...,9}\foreach \o in {0,...,4}
+  \draw[wfHead, opacity=0.55, line width=0.05mm] (121.8,63.9+\i*1.8) -- (134.2,81-\o*4.2);
+\foreach \lab [count=\o from 0] in {\textbf{SSC (\kern-0.12em\textdegree{}Brix)}, Fresh weight (g), Height (mm), Side A (mm), Side B (mm)}{
+  \fill[wfHead] (135.2,81-\o*4.2) circle (1.0);
+  \node[font=\sffamily\fontsize{5.6}{7}\selectfont, text=wfInk, anchor=west] at (137.2,81-\o*4.2) {\lab};}
+\node[sml] at (135.2,61.7) {Linear\\512 \wfarr\ 5};
+\draw[wfMute, line width=0.18mm] (158.7,69.4) -- (159.5,69.4) -- (159.5,63.2) -- (158.7,63.2);
+\node[tiny, font=\sffamily\fontsize{5.2}{6.2}\selectfont, anchor=west, align=left] at (160.3,66.3) {Width =\\mean(A, B)};
+\node[font=\sffamily\fontsize{5.6}{7}\selectfont\bfseries, text=wfHeadD, anchor=north] at (133.95,87.8) {Regression head (lr 1\,\wfx\,\wfexp{3})};
+\draw[wfHeadD, line width=0.18mm] (109.2,84.4) -- (109.2,85.2) -- (159.7,85.2) -- (159.7,84.4);
+% legend
+\begin{scope}[every node/.style={font=\sffamily\fontsize{5.2}{6}\selectfont, text=wfMute, anchor=west}]
+  \fill[wfAccM] (8,49.6) rectangle ++(2.2,2.2);   \node at (11.2,50.7) {conv 3\,\wfx\,3 + BatchNorm + ReLU};
+  \fill[wfPool] (44,49.6) rectangle ++(2.2,2.2);  \node at (47.2,50.7) {max-pool 2\,\wfx\,2};
+  \fill[wfHeadL] (66,49.6) rectangle ++(2.2,2.2); \node at (69.2,50.7) {global average pooling (GAP)};
+  \fill[wfHead] (104.1,50.7) circle (1.1);        \node at (106.2,50.7) {output (standardised target)};
+  \node[anchor=east] at (174,50.7) {$\approx$ 14.7 M parameters};
+\end{scope}
+
+% =============================== (c) =====================================
+\node[letter] at (1.5,42.5) {c};
+\node[sect] at (6.5,41.9) {Training and evaluation};
+% c1 split
+\wfpanel{4}{3}{50}{34}{Fruit-level split}
+\node[tiny, anchor=north west] at (6.2,31.4) {stratified by harvest batch \wfx\ SSC};
+\filldraw[fill=wfAccL, draw=white, line width=0.21mm] (7,23.5) rectangle ++(35.2,4);
+\filldraw[fill=black!26, draw=white, line width=0.21mm] (42.2,23.5) rectangle ++(8.8,4);
+\node[font=\sffamily\fontsize{5.2}{6}\selectfont, text=wfInk] at (24.6,25.5) {Development 224 (80\,\%)};
+\node[font=\sffamily\fontsize{5.2}{6}\selectfont, text=wfInk] at (46.6,25.5) {Test 56};
+\foreach \r in {0,...,4}{
+  \foreach \q in {0,...,4}{
+    \ifnum\q=\r \def\wfc{wfFold}\else\def\wfc{wfAccM}\fi
+    \filldraw[fill=\wfc, draw=white, line width=0.18mm] (7+\q*7.04,21.5-\r*2.6-2.6) rectangle ++(7.04,2.6);}
+  \pgfmathtruncatemacro{\f}{\r+1}
+  \node[font=\sffamily\fontsize{4.8}{6}\selectfont, text=wfMute, anchor=west] at (43.4,21.5-\r*2.6-1.3) {fold \f};}
+\fill[wfAccM] (7,4.6) rectangle ++(2,1.6);
+\node[font=\sffamily\fontsize{4.8}{6}\selectfont, text=wfMute, anchor=west] at (9.6,5.4) {train (179--180)};
+\fill[wfFold] (26,4.6) rectangle ++(2,1.6);
+\node[font=\sffamily\fontsize{4.8}{6}\selectfont, text=wfMute, anchor=west] at (28.6,5.4) {held-out fold (44--45)};
+% c2--c4
+\newcommand{\wfcard}[4]{\wfpanel{#1}{3}{#2}{34}{#3}
+  \node[txt, font=\sffamily\fontsize{5.5}{8}\selectfont] at (#1+2.2,30.8) {#4};}
+\wfcard{58}{42}{Optimisation (per fold)}{Loss: Smooth L1 ($\beta$ = 1) on\\z-scored targets; SSC weighted 2\wfx\\AdamW, weight decay 1\,\wfx\,\wfexp{4}\\Batch 32 \textperiodcentered\ 30 epochs \textperiodcentered\ one-cycle LR\\Evaluate every 2 epochs; keep\\best checkpoint on held-out fold}
+\wfcard{104}{38}{Inference}{4 views per photo (original,\\h-flip, v-flip, transpose)\\\wfarr\ mean over \textasciitilde6 photos\\= one prediction per fruit\\Test: mean of the 5 fold\\models (ensemble)}
+\wfcard{146}{30}{Metrics (per fruit)}{R\textsuperscript{2}\\MAE\\RMSE\\95\,\% bootstrap CI\\(2,000 resamples)\\CV \textit{n} = 224, test \textit{n} = 56}
+\draw[flow] (54.4,20) -- (57.6,20);
+\draw[flow] (100.4,20) -- (103.6,20);
+\draw[flow] (142.4,20) -- (145.6,20);
+\end{tikzpicture}%
+\endgroup
+}
+\caption{Workflow of the fine-tuned VGG16-BN model.}
+\end{figure}
+\end{document}

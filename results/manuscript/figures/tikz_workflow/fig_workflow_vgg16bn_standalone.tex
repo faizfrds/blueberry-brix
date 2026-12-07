@@ -1,0 +1,10 @@
+% Compile on its own:  pdflatex fig_workflow_vgg16bn_standalone.tex
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\input{fig_workflow_vgg16bn_tikz}
+\end{document}
