@@ -1,0 +1,10 @@
+model,group,params_M,single_size_MB,ensemble_size_MB,single_time_s_4thr,ensemble_time_s_4thr,single_time_s_1thr,ensemble_time_s_1thr,test_ssc_mae_ensemble,test_ssc_mae_single_mean,test_ssc_mae_single_sd,note
+Small CNN,scratch,1.471,5.9,29.5,0.462,2.16,1.144,5.731,0.841,0.87,0.025,
+AlexNet,pretrained,2.471,9.9,49.5,0.064,0.272,0.213,0.754,0.845,0.852,0.008,
+EfficientNet-B0,pretrained,4.014,16.4,82.0,0.207,1.014,0.541,2.683,0.846,0.859,0.009,
+GoogLeNet,pretrained,5.605,22.6,113.0,0.3,1.4,0.913,4.538,0.829,0.844,0.033,
+ResNet-18,pretrained,11.179,44.8,224.0,0.177,0.949,0.573,2.828,0.819,0.831,0.031,
+VGG16-BN,pretrained,14.726,59.0,295.0,1.682,7.819,4.575,22.61,0.827,0.846,0.02,
+Frozen VGG16-BN + ridge,baseline,14.727,59.0,59.0,1.682,1.682,4.575,4.575,0.892,0.909,0.036,backbone frozen and shared by the 5 fold ridges; time = one VGG16-BN pass (ridge < 1 ms)
+Colour features + RF,baseline,0.345,25.5,127.5,1.173,1.666,1.173,1.666,0.892,0.906,0.014,"feature extraction (single-threaded, ~1 s per fruit) done once; + 4 extra predicts for the ensemble"
+Colour features + ridge,baseline,0.0006,0.01,0.05,1.049,1.053,1.049,1.053,0.997,1.001,0.015,"feature extraction (single-threaded, ~1 s per fruit) done once; + 4 extra predicts for the ensemble"
