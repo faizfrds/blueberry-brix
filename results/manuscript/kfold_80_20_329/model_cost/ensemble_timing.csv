@@ -1,0 +1,7 @@
+model,weights,single_cpu4_s,single_cpu4_iqr,ensemble5_cpu4_s,ensemble5_cpu4_iqr,single_cpu1_s,single_cpu1_iqr,ensemble5_cpu1_s,ensemble5_cpu1_iqr
+Small CNN,5 fold checkpoints,0.462,0.425-0.470,2.16,2.079-2.297,1.144,1.132-1.157,5.731,5.717-5.843
+AlexNet,random init (timing only),0.064,0.057-0.066,0.272,0.251-0.311,0.213,0.208-0.223,0.754,0.748-0.776
+EfficientNet-B0,random init (timing only),0.207,0.199-0.216,1.014,0.984-1.049,0.541,0.535-0.547,2.683,2.636-2.737
+GoogLeNet,random init (timing only),0.3,0.293-0.326,1.4,1.343-1.439,0.913,0.895-0.921,4.538,4.501-4.613
+ResNet-18,random init (timing only),0.177,0.164-0.192,0.949,0.910-0.994,0.573,0.552-0.601,2.828,2.768-2.885
+VGG16-BN,5 fold checkpoints,1.682,1.638-1.739,7.819,7.620-8.090,4.575,4.499-4.756,22.61,22.514-22.977
